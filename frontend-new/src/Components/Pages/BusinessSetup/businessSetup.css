@@ -1,4 +1,3 @@
-/* Business setup page (Version 7 design). Prefix: bs- */
 
 .bs-root {
   display: flex;
@@ -20,7 +19,6 @@
   font-weight: 700;
 }
 
-/* ---------- Version bar ---------- */
 .bs-versionbar {
   display: flex;
   flex-wrap: wrap;
@@ -47,7 +45,6 @@
   min-width: 190px;
 }
 
-/* ---------- Tabs ---------- */
 .bs-tabcard {
   padding: 8px 20px 20px;
 }
@@ -105,7 +102,6 @@
   gap: 4px;
 }
 
-/* ---------- Chart ---------- */
 .bs-stage {
   display: grid;
   grid-template-columns: minmax(0, 1fr);
@@ -378,7 +374,6 @@
   background: var(--brand-50);
 }
 
-/* ---------- Legend ---------- */
 .bs-legend {
   display: flex;
   flex-wrap: wrap;
@@ -413,7 +408,6 @@
 .bs-pill--action { background: var(--accent-teal); }
 .bs-pill--jump { border: 1.5px dashed var(--brand-800); background: none; color: var(--brand-800); }
 
-/* ---------- Messages ---------- */
 .bs-msgs {
   display: flex;
   flex-direction: column;
@@ -435,7 +429,6 @@
   cursor: pointer;
 }
 
-/* ---------- Node editor ---------- */
 .bs-ed {
   display: flex;
   flex-direction: column;
@@ -611,7 +604,6 @@
   color: var(--text-danger) !important;
 }
 
-/* ---------- Save bar ---------- */
 .bs-savebar {
   position: fixed;
   right: 24px;
@@ -635,7 +627,6 @@
   gap: 8px;
 }
 
-/* ---------- Menus and dialogs ---------- */
 .bs-menu {
   max-height: 70vh;
   overflow: auto;
@@ -707,7 +698,6 @@
   gap: 8px;
 }
 
-/* ---------- Class of Trade extras ---------- */
 .bs-cot-grid {
   display: grid;
   grid-template-columns: minmax(0, 1.3fr) minmax(0, 1fr);

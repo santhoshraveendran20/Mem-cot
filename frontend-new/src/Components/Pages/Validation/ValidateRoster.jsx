@@ -64,11 +64,6 @@ function BatchBar({ run, reviewRows }) {
   );
 }
 
-/**
- * Ad hoc validation: Upload → Map columns → Run checks → Review → Stage & export.
- * The open batch is kept in the URL (?run=<id>), so a refresh or a link from
- * Validation history comes back to the same step.
- */
 export default function ValidateRoster() {
   const { user } = useSelector((state) => state.auth);
   const canRun = can(user, AREAS.VALIDATION, ACTIONS.RUN);

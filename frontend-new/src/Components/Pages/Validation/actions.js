@@ -7,7 +7,6 @@ export const useFields = () =>
 export const useValidationCatalog = () =>
   useQuery({ queryKey: ["val-catalog"], queryFn: getCatalog, staleTime: 5 * 60 * 1000 });
 
-// Polls every second while the run is checking rows.
 export const useRun = (runId) =>
   useQuery({
     queryKey: ["val-run", runId],

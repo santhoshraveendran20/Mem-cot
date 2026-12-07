@@ -20,10 +20,6 @@ import "./validation.css";
 const PAGE_SIZE = 25;
 const NO_FILTERS = { status: "", gpo: "", from: "", to: "" };
 
-/**
- * Validation history: every batch, newest first, with search and filters.
- * Selecting a batch opens its page (Summary and Data, with export).
- */
 export default function Batches() {
   const { user } = useSelector((state) => state.auth);
   const canRun = can(user, AREAS.VALIDATION, ACTIONS.RUN);

@@ -33,13 +33,6 @@ import "./businessSetup.css";
 const ZOOM_MIN = 0.5;
 const ZOOM_MAX = 1.3;
 
-/**
- * Business setup (Admin), Version 7 design: the match rules and the Class of
- * Trade rules are decision trees of rule and action nodes that business users
- * build on the chart. Published versions are read-only; changes go into one
- * draft, are saved with "Save draft", and publishing makes the next version.
- * URL keeps the view: ?tree=cot&version=draft
- */
 export default function BusinessSetup() {
   const queryClient = useQueryClient();
   const { user } = useSelector((state) => state.auth);
@@ -63,7 +56,6 @@ export default function BusinessSetup() {
   const { data: publishedData } = useTree(treeType, "active", editable && !!active?.trees?.includes(treeType));
   const ctx = useMemo(() => (catalog ? buildCtx(catalog, treeType) : null), [catalog, treeType]);
 
-  // Local copy being edited; saved with "Save draft".
   const [work, setWork] = useState(null);
   const serverTree = treeData?.tree;
   const serverCot = useMemo(() => (cotData ? { reason: cotData.reason, approval: cotData.approval, map: cotData.map } : null), [cotData]);
@@ -116,7 +108,6 @@ export default function BusinessSetup() {
 
   const invalidateAll = () => queryClient.invalidateQueries({ queryKey: ["business-setup"] });
 
-  // After publish or discard the draft is gone: show the active version, then forget the draft's cache.
   const toActive = () => {
     setOpenId(null);
     setSearchParams({ ...(treeType !== "match" ? { tree: treeType } : {}), version: "active" });
@@ -235,7 +226,6 @@ export default function BusinessSetup() {
       }
     });
 
-  // ---------- chart menus (same choices as the Version 7 design) ----------
 
   const openMenu = ({ mode, key, anchor }) => {
     anchorRef.current = anchor;
@@ -315,7 +305,6 @@ export default function BusinessSetup() {
     ].filter((s) => s.items.length);
   };
 
-  // ---------- deleting from the editor ----------
 
   const deleteNode = (id) => {
     const n = tree.nodes[id];

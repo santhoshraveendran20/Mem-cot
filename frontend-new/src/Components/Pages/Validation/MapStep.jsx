@@ -6,13 +6,8 @@ import { errorText } from "../../../utils/errorText";
 import { notify } from "../../../utils/notify";
 import { plural } from "./validationData";
 
-// mapping { field: column } <-> { column: field }
 const byColumn = (mapping) => Object.fromEntries(Object.entries(mapping || {}).map(([field, col]) => [col, field]));
 
-/**
- * Step 2: match each column in the file to a MemCOT field. Starts from the
- * suggestion made on upload (or the mapping already saved for this batch).
- */
 export default function MapStep({ detail, fields, canEdit, onSaved, onBack }) {
   const { run, sample } = detail;
   const suggested = useMemo(() => byColumn(run.mapping), [run.mapping]);

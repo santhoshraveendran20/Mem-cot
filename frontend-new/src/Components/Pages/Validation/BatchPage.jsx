@@ -161,10 +161,6 @@ function SummaryTab({ detail, onOpenData, onExport, exporting }) {
   );
 }
 
-/**
- * One batch from Validation history: Summary (counts and details) and Data
- * (every record, filters, side panel, export). The tab is kept in the URL (?tab=data).
- */
 export default function BatchPage() {
   const { user } = useSelector((state) => state.auth);
   const canRun = can(user, AREAS.VALIDATION, ACTIONS.RUN);

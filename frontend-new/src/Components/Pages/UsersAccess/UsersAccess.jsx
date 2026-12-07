@@ -17,13 +17,6 @@ const TAB_LIST = [
   { id: TABS.ROLES, label: "Roles & permissions", icon: Shield },
 ];
 
-/**
- * Users & access (Admin): who can sign in, their role, and what each role can
- * do. Two tabs, kept in the URL: ?tab=roles&role=<id>.
- *
- * Unsaved permission changes are protected: switching tab or role, or leaving
- * the page, asks first.
- */
 export default function UsersAccess() {
   const { user } = useSelector((state) => state.auth);
   const canManage = can(user, AREAS.ADMIN, ACTIONS.MANAGE);
@@ -31,9 +24,7 @@ export default function UsersAccess() {
   const activeTab = searchParams.get("tab") === TABS.ROLES ? TABS.ROLES : TABS.USERS;
   const selectedRoleId = Number(searchParams.get("role")) || null;
 
-  // Name of the role with unsaved permission changes, or null.
   const [unsavedRole, setUnsavedRole] = useState(null);
-  // Action waiting for "Discard changes?" to be confirmed.
   const [pendingAction, setPendingAction] = useState(null);
 
   const blocker = useBlocker(
@@ -41,7 +32,6 @@ export default function UsersAccess() {
       !!unsavedRole && currentLocation.pathname !== nextLocation.pathname,
   );
 
-  // Also warn on browser refresh or tab close.
   useEffect(() => {
     if (!unsavedRole) return undefined;
     const handleBeforeUnload = (e) => e.preventDefault();

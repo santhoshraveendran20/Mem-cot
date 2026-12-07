@@ -67,7 +67,6 @@ function Route({ to, next, outcomes }) {
   return null;
 }
 
-// The route one record took through a tree: every node, branch and condition.
 function Trace({ steps, ctx, outcomes, sourceName, fieldLabel }) {
   return (
     <ol className="vr-trace">
@@ -151,10 +150,6 @@ function Trace({ steps, ctx, outcomes, sourceName, fieldLabel }) {
   );
 }
 
-/**
- * Side panel for one row: the GPO file next to each matched source record, then
- * every rule the record went through, and the Class of Trade decision.
- */
 export default function RowPanel({ runId, rowNo, outcomes, position, onPrev, onNext, onClose }) {
   const { data: row, isLoading, isError } = useRow(runId, rowNo);
   const { data: catalog } = useValidationCatalog();
